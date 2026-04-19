@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Hassaan Sohail — Java Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green: #1D9E75;
+    --green-dark: #085041;
+    --green-mid: #0F6E56;
+    --green-light: #E1F5EE;
+    --green-border: #9FE1CB;
+    --ink: #0f0f0f;
+    --ink-muted: #555;
+    --ink-faint: #999;
+    --border: #e0e0e0;
+    --border-faint: #ebebeb;
+    --surface: #f7f7f5;
+    --white: #ffffff;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #f0f0ee;
+      --ink-muted: #aaa;
+      --ink-faint: #666;
+      --border: #2e2e2e;
+      --border-faint: #222;
+      --surface: #161616;
+      --white: #1a1a1a;
+    }
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Syne', sans-serif;
+    background: var(--surface);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .pf {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  /* ── HERO ── */
+  .hero-block {
+    border: 1.5px solid var(--border);
+    padding: 3rem 2.5rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+    background: var(--white);
+    margin-bottom: 0;
+  }
+
+  .hero-grid-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(var(--border-faint) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border-faint) 1px, transparent 1px);
+    background-size: 36px 36px;
+    opacity: 0.7;
+  }
+
+  .hero-number {
+    font-size: 160px; font-weight: 800;
+    color: var(--border-faint);
+    line-height: 1; letter-spacing: -8px;
+    position: absolute; right: -12px; top: -16px;
+    user-select: none;
+    font-family: 'Syne', sans-serif;
+  }
+
+  .hero-inner { position: relative; z-index: 1; }
+
+  .hero-tag {
+    font-family: 'Space Mono', monospace; font-size: 11px;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--green-dark);
+    background: var(--green-light);
+    border: 1px solid var(--green-border);
+    padding: 5px 14px;
+    display: inline-flex; align-items: center; gap: 7px;
+    margin-bottom: 1.25rem;
+  }
+
+  .live-dot {
+    display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+    background: var(--green);
+    animation: blink 2s infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.25} }
+
+  .hero-name {
+    font-size: 72px; font-weight: 800; line-height: 0.92;
+    letter-spacing: -3px; margin-bottom: 1.25rem;
+    color: var(--ink);
+  }
+  .hero-name span { color: var(--green); }
+
+  .hero-desc {
+    font-size: 16px; font-weight: 400;
+    color: var(--ink-muted); line-height: 1.65;
+    max-width: 480px; margin-bottom: 1.75rem;
+  }
+
+  .hero-contacts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hc {
+    font-family: 'Space Mono', monospace; font-size: 11px;
+    color: var(--ink-muted);
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    text-decoration: none;
+    transition: border-color 0.15s, color 0.15s;
+    background: var(--surface);
+  }
+  .hc:hover { border-color: var(--green); color: var(--green); }
+
+  /* ── MAIN GRID ── */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    border-left: 1.5px solid var(--border);
+    border-right: 1.5px solid var(--border);
+    border-bottom: 1.5px solid var(--border);
+  }
+
+  .col-left { border-right: 1.5px solid var(--border); }
+
+  .sec {
+    padding: 2rem 1.75rem;
+    border-bottom: 1.5px solid var(--border);
+    background: var(--white);
+  }
+  .sec:last-child { border-bottom: none; }
+
+  .sec-label {
+    font-family: 'Space Mono', monospace; font-size: 10px;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--green); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .sec-label::before {
+    content: ''; display: inline-block;
+    width: 22px; height: 1.5px; background: var(--green); flex-shrink: 0;
+  }
+
+  /* ── EXPERIENCE ── */
+  .exp-entry {
+    margin-bottom: 1.75rem; padding-bottom: 1.75rem;
+    border-bottom: 1px solid var(--border-faint);
+  }
+  .exp-entry:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+
+  .exp-header {
+    display: flex; align-items: flex-start;
+    justify-content: space-between; margin-bottom: 4px; gap: 8px;
+  }
+  .exp-role { font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+  .exp-date {
+    font-family: 'Space Mono', monospace; font-size: 10px;
+    color: var(--green); white-space: nowrap; margin-top: 3px; flex-shrink: 0;
+  }
+  .exp-co {
+    font-size: 11px; color: var(--green); font-weight: 700;
+    margin-bottom: 8px; font-family: 'Space Mono', monospace;
+    letter-spacing: 0.04em;
+  }
+  .exp-pts { list-style: none; }
+  .exp-pts li {
+    font-size: 13px; color: var(--ink-muted);
+    line-height: 1.6; padding-left: 14px; position: relative; margin-bottom: 4px;
+  }
+  .exp-pts li::before {
+    content: '↳'; position: absolute; left: 0;
+    color: var(--green); font-size: 10px; top: 2px;
+  }
+
+  /* ── SKILLS ── */
+  .skill-group { margin-bottom: 1.1rem; }
+  .skill-group:last-child { margin-bottom: 0; }
+  .sg-title {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--ink);
+    margin-bottom: 7px; font-family: 'Space Mono', monospace;
+  }
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+  .pill {
+    font-family: 'Space Mono', monospace; font-size: 10px;
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    color: var(--ink-muted);
+    background: var(--surface);
+  }
+  .pill.hot {
+    border-color: var(--green-border);
+    color: var(--green-dark);
+    background: var(--green-light);
+  }
+
+  /* ── PROJECTS ── */
+  .proj-card {
+    padding: 1.1rem 1rem;
+    border: 1px solid var(--border-faint);
+    margin-bottom: 10px;
+    position: relative;
+    background: var(--surface);
+    overflow: hidden;
+    transition: border-color 0.15s;
+  }
+  .proj-card:hover { border-color: var(--green); }
+  .proj-card:last-child { margin-bottom: 0; }
+  .proj-num {
+    font-size: 56px; font-weight: 800;
+    color: var(--border-faint);
+    font-family: 'Syne', sans-serif;
+    position: absolute; right: 10px; bottom: -8px;
+    line-height: 1; user-select: none;
+  }
+  .proj-name { font-size: 14px; font-weight: 700; margin-bottom: 4px; color: var(--ink); }
+  .proj-desc { font-size: 12px; color: var(--ink-muted); line-height: 1.55; max-width: 88%; }
+  .proj-stack {
+    font-family: 'Space Mono', monospace; font-size: 10px;
+    color: var(--green); margin-top: 7px;
+  }
+
+  /* ── EDUCATION ── */
+  .edu-item {
+    padding-bottom: 1.1rem; margin-bottom: 1.1rem;
+    border-bottom: 1px solid var(--border-faint);
+  }
+  .edu-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .edu-deg { font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+  .edu-school { font-size: 12px; color: var(--ink-muted); margin-bottom: 3px; }
+  .edu-yr { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--green); }
+
+  /* ── BOTTOM BAR ── */
+  .bottom-bar {
+    border: 1.5px solid var(--border); border-top: none;
+    padding: 1.1rem 1.75rem;
+    display: flex; align-items: center;
+    justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    background: var(--surface);
+  }
+  .bb-item { display: flex; flex-direction: column; gap: 3px; }
+  .bb-label {
+    font-family: 'Space Mono', monospace; font-size: 9px;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .bb-val {
+    font-family: 'Space Mono', monospace; font-size: 12px; color: var(--ink);
+  }
+  .bb-val a { color: var(--green); text-decoration: none; }
+  .bb-val a:hover { text-decoration: underline; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    body { padding: 1rem 0.5rem 3rem; }
+    .hero-name { font-size: 48px; letter-spacing: -2px; }
+    .hero-number { font-size: 100px; }
+    .hero-block { padding: 2rem 1.25rem 1.75rem; }
+    .main-grid { grid-template-columns: 1fr; }
+    .col-left { border-right: none; border-bottom: 1.5px solid var(--border); }
+    .sec { padding: 1.5rem 1.25rem; }
+    .bottom-bar { padding: 1rem 1.25rem; gap: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="pf">
+
+  <div class="hero-block">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-number">3+</div>
+    <div class="hero-inner">
+      <div class="hero-tag">
+        <span class="live-dot"></span>Available · Software Engineer · Karachi, PK
+      </div>
+      <div class="hero-name">Hassaan<br><span>Sohail.</span></div>
+      <p class="hero-desc">Java Developer with 3+ years crafting scalable backend systems. Spring Boot specialist. Secure by design — OAuth 2.0, JWT, clean architecture. Currently at Nisum.</p>
+      <div class="hero-contacts">
+        <a class="hc" href="mailto:sohailhassaan80@gmail.com">sohailhassaan80@gmail.com</a>
+        <a class="hc" href="tel:+923342196918">+92 334 219 6918</a>
+        <a class="hc" href="https://linkedin.com/in/hassaan-sohail-9781b91b1" target="_blank" rel="noopener">linkedin</a>
+        <a class="hc" href="https://github.com/ha55aan786" target="_blank" rel="noopener">github</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-grid">
+
+    <!-- LEFT: Experience -->
+    <div class="col-left">
+      <div class="sec">
+        <div class="sec-label">Experience</div>
+
+        <div class="exp-entry">
+          <div class="exp-header">
+            <div class="exp-role">Software Engineer</div>
+            <div class="exp-date">Feb 2026 →</div>
+          </div>
+          <div class="exp-co">Nisum · DHA Phase 2, Karachi</div>
+          <ul class="exp-pts">
+            <li>Implemented secure user activity tracking and improved authentication workflows</li>
+            <li>Designed role management APIs, service layer, and database operations</li>
+            <li>Enhanced API responses for completeness and usability</li>
+            <li>Introduced reusable components, optimized service architecture</li>
+          </ul>
+        </div>
+
+        <div class="exp-entry">
+          <div class="exp-header">
+            <div class="exp-role">Java Developer</div>
+            <div class="exp-date">Dec '24 – Feb '26</div>
+          </div>
+          <div class="exp-co">M3 Technologies · UBL Digital Corporate Portal</div>
+          <ul class="exp-pts">
+            <li>Built and maintained large-scale fintech enterprise app on JBoss / Apache Tomcat</li>
+            <li>Applied FACADE pattern for streamlined module integration</li>
+            <li>Developed Interceptors for logging, security, and transaction control</li>
+            <li>Data migration via Oracle Stored Procedures with minimal downtime</li>
+            <li>Optimized complex SQL for business logic and backend services</li>
+          </ul>
+        </div>
+
+        <div class="exp-entry">
+          <div class="exp-header">
+            <div class="exp-role">Software Engineer</div>
+            <div class="exp-date">May '22 – Dec '24</div>
+          </div>
+          <div class="exp-co">MTBC CareCloud · Karachi</div>
+          <ul class="exp-pts">
+            <li>Scalable RESTful APIs with Java 11 and Spring Boot</li>
+            <li>OAuth 2.0 / JWT / JWKS authentication and authorization flows</li>
+            <li>FHIR JSON-to-PDF converter using iTextPDF for healthcare data</li>
+            <li>Third-party API integration: EPIC and MEDITECH</li>
+            <li>MirthConnect healthcare data integration across vendor systems</li>
+            <li>ETL jobs via Talend Studio for data transformation and migration</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Skills + Projects + Education -->
+    <div class="col-right">
+
+      <div class="sec">
+        <div class="sec-label">Skills</div>
+
+        <div class="skill-group">
+          <div class="sg-title">Core</div>
+          <div class="skill-pills">
+            <span class="pill hot">Java</span>
+            <span class="pill hot">Spring Boot</span>
+            <span class="pill hot">Spring Security</span>
+            <span class="pill hot">Hibernate</span>
+            <span class="pill">Spring Data JPA</span>
+            <span class="pill">Microservices</span>
+            <span class="pill">JavaScript</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="sg-title">APIs & Security</div>
+          <div class="skill-pills">
+            <span class="pill hot">REST</span>
+            <span class="pill hot">OAuth 2.0</span>
+            <span class="pill hot">JWT</span>
+            <span class="pill">SOAP</span>
+            <span class="pill">JWKS</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="sg-title">Databases</div>
+          <div class="skill-pills">
+            <span class="pill">PostgreSQL</span>
+            <span class="pill">Oracle DB</span>
+            <span class="pill">MongoDB</span>
+            <span class="pill">Redis</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="sg-title">DevOps & Tooling</div>
+          <div class="skill-pills">
+            <span class="pill">GitHub</span>
+            <span class="pill">GitLab</span>
+            <span class="pill">Azure</span>
+            <span class="pill">Jira</span>
+            <span class="pill">CI/CD</span>
+            <span class="pill">Agile/Scrum</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="sg-title">Architecture</div>
+          <div class="skill-pills">
+            <span class="pill">SOLID</span>
+            <span class="pill">Facade</span>
+            <span class="pill">SOA</span>
+            <span class="pill">Talend ETL</span>
+            <span class="pill">MirthConnect</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-label">Projects</div>
+
+        <div class="proj-card">
+          <div class="proj-num">01</div>
+          <div class="proj-name">URL Shortener Service</div>
+          <div class="proj-desc">Scalable microservice with Redis caching, CI/CD via GitHub Actions, deployed on Azure.</div>
+          <div class="proj-stack">Java · Spring Boot · Redis · Azure · GitHub Actions</div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-num">02</div>
+          <div class="proj-name">Tutor On Demand</div>
+          <div class="proj-desc">Marketplace where students post requests and tutors bid — profiles, matching, and management.</div>
+          <div class="proj-stack">Java · Spring Boot · PostgreSQL</div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-num">03</div>
+          <div class="proj-name">E-Commerce Store</div>
+          <div class="proj-desc">Full catalog management and order processing built on WordPress, WooCommerce & Elementor.</div>
+          <div class="proj-stack">WordPress · WooCommerce · Elementor</div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-label">Education</div>
+
+        <div class="edu-item">
+          <div class="edu-deg">BSc Software Engineering</div>
+          <div class="edu-school">Sir Syed University of Engineering & Technology</div>
+          <div class="edu-yr">2018 – 2022 · Karachi, Pakistan</div>
+        </div>
+
+        <div class="edu-item">
+          <div class="edu-deg">Intermediate, Pre-Engineering</div>
+          <div class="edu-school">D.J Sindh Govt. Science College</div>
+          <div class="edu-yr">2016 – 2018 · Karachi, Pakistan</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="bottom-bar">
+    <div class="bb-item">
+      <span class="bb-label">Years exp</span>
+      <span class="bb-val">3+</span>
+    </div>
+    <div class="bb-item">
+      <span class="bb-label">Location</span>
+      <span class="bb-val">Karachi, PK</span>
+    </div>
+    <div class="bb-item">
+      <span class="bb-label">Email</span>
+      <span class="bb-val"><a href="mailto:sohailhassaan80@gmail.com">sohailhassaan80@gmail.com</a></span>
+    </div>
+    <div class="bb-item">
+      <span class="bb-label">Profiles</span>
+      <span class="bb-val">
+        <a href="https://github.com/ha55aan786" target="_blank" rel="noopener">GitHub</a>
+        &nbsp;·&nbsp;
+        <a href="https://linkedin.com/in/hassaan-sohail-9781b91b1" target="_blank" rel="noopener">LinkedIn</a>
+      </span>
+    </div>
+    <div class="bb-item">
+      <span class="bb-label">Phone</span>
+      <span class="bb-val"><a href="tel:+923342196918">+92 334 219 6918</a></span>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
